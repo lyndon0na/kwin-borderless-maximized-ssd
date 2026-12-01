@@ -36,8 +36,8 @@ KWin 自带的「无边框最大化」（`BorderlessMaximizedWindows`）会对**
 
 - Plasma **6.4+**（需要 TaskManager 的 `HasNoBorder` 角色），在 6.8.3 / Wayland 下测试；
 - 已安装 [applet-window-buttons](https://github.com/moodyhunter/applet-window-buttons6)
-  （Fedora：`sudo dnf install applet-window-buttons`）；
-- `patch`、`kwriteconfig6`（plasma-workspace 自带）。
+  （Fedora：`sudo dnf install applet-window-buttons`，本项目补丁基于 0.14.0）；
+- `kwriteconfig6`（plasma-workspace 自带）；应用补丁需要 `patch` 或 `git`。
 
 ## 安装
 
@@ -73,8 +73,12 @@ kwriteconfig6 --file kwinrc --group Windows --key BorderlessMaximizedWindows fal
 
 # 2. Window Buttons（需要先把系统包复制一份到用户目录）
 cp -a /usr/share/plasma/plasmoids/org.kde.windowbuttons ~/.local/share/plasma/plasmoids/
+# 有 patch 时：
 patch -p1 -d ~/.local/share/plasma/plasmoids/org.kde.windowbuttons \
       < patch/applet-window-buttons-hasnoborder.patch
+# 没有 patch 时用 git：
+# (cd ~/.local/share/plasma/plasmoids/org.kde.windowbuttons && \
+#   git apply -p1 /path/to/kwin-borderless-maximized-ssd/patch/applet-window-buttons-hasnoborder.patch)
 
 # 3. 让改动生效
 systemctl --user restart plasma-plasmashell
