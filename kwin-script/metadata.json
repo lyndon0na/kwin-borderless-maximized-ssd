@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Id": "kwin-borderless-maximized-ssd",
+        "Name": "Borderless Maximized Windows (SSD only)",
+        "Description": "Hides the title bar of maximized windows only when KWin draws it. Windows with client-side decorations (GTK/libadwaita/Electron/browsers) keep their own title bar and are not marked as borderless.",
+        "Icon": "preferences-system-windows",
+        "Version": "1.0",
+        "License": "GPL-2.0-or-later",
+        "Authors": [
+            {
+                "Name": "local"
+            }
+        ]
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "KWin/Script"
+}

@@ -1,0 +1,29 @@
+--- a/contents/ui/PlasmaTasksModel.qml
++++ b/contents/ui/PlasmaTasksModel.qml
+@@ -85,6 +85,7 @@
+                 readonly property string title: display
+                 readonly property bool isMinimized: IsMinimized === true ? true : false
+                 readonly property bool isMaximized: IsMaximized === true ? true : false
++                readonly property bool hasNoBorder: HasNoBorder === true ? true : false
+                 readonly property bool isActive: IsActive === true ? true : false
+                 readonly property bool isOnAllDesktops: IsOnAllVirtualDesktops === true ? true : false
+                 readonly property bool isKeepAbove: IsKeepAbove === true ? true : false
+--- a/contents/ui/main.qml
++++ b/contents/ui/main.qml
+@@ -28,7 +28,7 @@
+         if (visibility === AppletDecoration.Types.ActiveWindow && !existsWindowActive)
+             return true;
+ 
+-        if (visibility === AppletDecoration.Types.ActiveMaximizedWindow && (!isLastActiveWindowMaximized || !existsWindowActive))
++        if (visibility === AppletDecoration.Types.ActiveMaximizedWindow && (!isLastActiveWindowMaximized || !existsWindowActive || !isLastActiveWindowBorderless))
+             return true;
+ 
+         if (visibility === AppletDecoration.Types.ShownWindowExists && !existsWindowShown)
+@@ -86,6 +86,7 @@
+     readonly property bool existsWindowShown: (windowInfoLoader.item && windowInfoLoader.item.existsWindowShown)
+     readonly property bool isLastActiveWindowPinned: lastActiveTaskItem && existsWindowShown && lastActiveTaskItem.isOnAllDesktops
+     readonly property bool isLastActiveWindowMaximized: lastActiveTaskItem && existsWindowShown && lastActiveTaskItem.isMaximized
++    readonly property bool isLastActiveWindowBorderless: lastActiveTaskItem && lastActiveTaskItem.hasNoBorder
+     readonly property bool isLastActiveWindowKeepAbove: lastActiveTaskItem && existsWindowShown && lastActiveTaskItem.isKeepAbove
+     readonly property bool isLastActiveWindowClosable: lastActiveTaskItem && existsWindowShown && lastActiveTaskItem.isClosable
+     readonly property bool isLastActiveWindowMaximizable: lastActiveTaskItem && existsWindowShown && lastActiveTaskItem.isMaximizable
